@@ -219,6 +219,8 @@ h2{font-size:56px;line-height:1.05;letter-spacing:-.01em}
 /* territorio */
 .mapa-hist{margin:0;display:grid;gap:12px}
 .mapa-hist img{width:100%}
+.mapa-hist .ampliar{justify-self:start;font-family:var(--ui);font-weight:600;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--red);text-decoration:none}
+.mapa-hist .ampliar:hover{text-decoration:underline;text-underline-offset:3px}
 .terr{display:grid;grid-template-columns:minmax(0,760px) 360px;gap:80px;justify-content:space-between;margin-top:72px;align-items:start}
 .etapas{list-style:none;margin:0;padding:0}
 .etapa{display:grid;grid-template-columns:24px minmax(0,1fr);gap:20px;padding-block:24px;border-bottom:1px solid var(--line);position:relative}
