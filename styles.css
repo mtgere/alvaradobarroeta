@@ -84,7 +84,7 @@ h2{font-size:56px;line-height:1.05;letter-spacing:-.01em}
 .menu-top .label,.menu-close{font-family:var(--ui);font-weight:600;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold-light)}
 .menu-close{background:none;border:0;cursor:pointer;padding:8px 0 8px 12px;display:flex;align-items:center;gap:6px}
 .menu ol{list-style:none;margin:0;padding:0}
-.menu li a{display:flex;gap:16px;align-items:baseline;padding:36px 0;border-bottom:1px solid var(--line-light);text-decoration:none;font-family:var(--display);font-size:30px;font-weight:500;line-height:1.1}
+.menu li a{display:flex;gap:16px;align-items:baseline;padding:24px 0;border-bottom:1px solid var(--line-light);text-decoration:none;font-family:var(--display);font-size:30px;font-weight:500;line-height:1.1}
 .menu li a span{font-family:var(--ui);font-size:11px;font-weight:600;letter-spacing:.1em;color:var(--gold-light);min-width:22px}
 
 /* hero */
@@ -375,3 +375,9 @@ footer{background:var(--dark);color:var(--cream);padding-block:64px calc(48px + 
   .mask:hover img,.grabados .marco:hover img,.mapa-hist .zoom:hover img{transform:scale(1.05)}
   .lamina .mask:hover img{transform:none}
 }
+
+/* Numeral de generación en la rama contemporánea */
+.stop .label .gen-n{font-family:var(--display);font-weight:500;font-size:20px;letter-spacing:0;line-height:1;text-transform:none;margin-right:8px}
+/* Bajada bajo cada capítulo del menú móvil */
+.menu .m-t small{display:block;font-family:var(--ui);font-weight:500;font-size:11px;letter-spacing:0;line-height:1.4;color:rgba(244,238,227,.6);margin-top:6px}
+.menu li a span.m-t{font-family:var(--display);font-size:inherit;font-weight:inherit;letter-spacing:normal;color:inherit;min-width:0}
