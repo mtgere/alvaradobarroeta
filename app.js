@@ -2,13 +2,20 @@
   var mobile=matchMedia('(max-width:720px)');
   var prog=document.getElementById('progress'),top=document.getElementById('topBtn');
   var links=[].slice.call(document.querySelectorAll('.nav-links a'));
+  var mlinks=[].slice.call(document.querySelectorAll('#menu a'));
   var secs=links.map(function(a){return document.querySelector(a.getAttribute('href'))});
+  var lastY=scrollY,goingUp=false;
+  function mark(a,on){a.classList.toggle('on',on);if(on)a.setAttribute('aria-current','location');else a.removeAttribute('aria-current')}
   function onScroll(){
     var h=document.documentElement.scrollHeight-innerHeight,y=scrollY;
     prog.style.width=(h>0?Math.min(100,y/h*100):0)+'%';
-    top.classList.toggle('show',y>innerHeight*1.2);
+    /* Botón arriba: oculto cerca del inicio; en móvil se oculta al bajar y reaparece al subir */
+    if(Math.abs(y-lastY)>4){goingUp=y<lastY;lastY=y}
+    top.classList.toggle('show',y>innerHeight*1.2&&(!mobile.matches||goingUp));
     var cur=-1;secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<innerHeight*.35)cur=i});
-    links.forEach(function(a,i){a.classList.toggle('on',i===cur)});
+    var id=cur>-1?links[cur].getAttribute('href'):null;
+    links.forEach(function(a){mark(a,a.getAttribute('href')===id)});
+    mlinks.forEach(function(a){mark(a,a.getAttribute('href')===id)});
   }
   addEventListener('scroll',onScroll,{passive:true});onScroll();
   top.addEventListener('click',function(){scrollTo({top:0,behavior:'smooth'})});
